@@ -1,6 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DemandeController;
+use App\Http\Controllers\LeaveRequestController;
+use App\Http\Controllers\AbsenceController;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,5 +17,18 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('dashboard');
 });
+
+
+// Formulaire de création de demande
+Route::get('/store', [LeaveRequestController::class, 'create'])->name('create');
+
+ Route::get('/absence', function () {
+    return view('absence');
+});
+
+
+Route::get('/demande/absence', [DemandeController::class, 'index'])->name('absence');
+
+
