@@ -3,21 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <title>AbsenceFlow - Tableau de Bord</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        /* Variables et styles de base */
-        /* Variables globales pour le mode clair (par défaut) */
-:root {
-    --primary-color: #4a90e2;
-    --secondary-color: #f5f6fa;
-    --accent-color: #2ecc71;
-    --danger-color: #e74c3c;
-    --text-color: #2d3436;
-    --border-color: #dfe6e9;
-    --hover-color: #74b9ff;
-    --gradient: linear-gradient(135deg, #4a90e2, #74b9ff);
-}
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #f5f6fa;
+            --accent-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --text-color: #2d3436;
+            --border-color: #dfe6e9;
+            --hover-color: #5568d3;
+        }
 
         * {
             margin: 0;
@@ -31,7 +28,6 @@
             color: var(--text-color);
         }
 
-        /* Container et Dashboard */
         .container {
             padding: 20px;
             min-height: 100vh;
@@ -46,7 +42,7 @@
             margin: 0 auto;
         }
 
-        /* Header */
+        /* Header avec Logo */
         .header {
             display: flex;
             justify-content: space-between;
@@ -62,24 +58,77 @@
             align-items: center;
         }
 
-        .logo-section div:first-child {
-            font-size: 1.5em;
-            font-weight: bold;
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text .brand-name {
+            font-size: 1.8em;
+            font-weight: 700;
             color: var(--primary-color);
+        }
+
+        .logo-text .tagline {
+            font-size: 0.75em;
+            color: #636e72;
+            font-weight: 400;
         }
 
         .solde {
             background: var(--accent-color);
             color: white;
-            padding: 8px 15px;
-            border-radius: 20px;
+            padding: 10px 20px;
+            border-radius: 25px;
             font-size: 0.9em;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
         }
 
         .user-section {
             display: flex;
             gap: 20px;
             align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 15px;
+            background: var(--secondary-color);
+            border-radius: 25px;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
         }
 
         .user-section span {
@@ -92,25 +141,25 @@
             color: var(--primary-color);
         }
 
-        /* Sidebar améliorée */
+        /* Sidebar */
         .sidebar-title {
-            font-size: 1.4em;
+            font-size: 1.1em;
             font-weight: 600;
-            color:rgb(61, 119, 178);
+            color: white;
             padding: 15px 20px;
-            border-bottom: 2px solid #eef2f7;
-            margin-bottom: 15px;
-            background: linear-gradient(135deg,rgb(196, 220, 243), #ffffff);
+            margin-bottom: 0;
+            background: rgba(255,255,255,0.15);
             border-radius: 10px 10px 0 0;
-            box-shadow: 0 2px 4px rgba(161, 130, 130, 0.05);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9em;
         }
 
         .sidebar-menu {
             background: white;
-            border-radius: 10px;
+            border-radius: 0 0 10px 10px;
             overflow: hidden;
             box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            
         }
 
         .menu-item {
@@ -121,23 +170,39 @@
             cursor: pointer;
             transition: all 0.3s ease;
             border-left: 4px solid transparent;
-          
+            border-bottom: 1px solid var(--secondary-color);
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
         }
 
         .menu-item a {
             text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
         }
 
         .menu-item:hover {
-            background: linear-gradient(135deg, #4a90e2, #357abd);
+            background: var(--primary-color);
             color: white;
-            border-left: 4px solid #2ecc71;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .menu-item.active {
+            background: var(--primary-color);
+            color: white;
+            border-left: 4px solid var(--accent-color);
         }
 
         .menu-item i {
-            color: #4a90e2;
+            color: #667eea;
             font-size: 1.1em;
             transition: all 0.3s ease;
+            width: 20px;
         }
 
         .menu-item:hover i {
@@ -165,40 +230,55 @@
 
         .card {
             background: white;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
             border: 1px solid var(--border-color);
-            transition: transform 0.3s ease;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-color);
         }
 
         .card:hover {
             transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
         }
 
         .card div:first-child {
             color: #636e72;
             font-size: 0.9em;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
+            font-weight: 500;
         }
 
         .card div:last-child {
-            font-size: 2em;
-            font-weight: bold;
+            font-size: 2.5em;
+            font-weight: 700;
             color: var(--primary-color);
         }
 
         /* Table */
         .table-container {
             background: white;
-            border-radius: 10px;
+            border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
 
         .table-header {
             padding: 20px;
-            background: var(--secondary-color);
+            background: var(--primary-color);
+            color: white;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -211,10 +291,17 @@
 
         .filter-select {
             padding: 8px 15px;
-            border-radius: 5px;
-            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            border: 2px solid rgba(255,255,255,0.3);
             outline: none;
             cursor: pointer;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            font-weight: 500;
+        }
+
+        .filter-select option {
+            color: var(--text-color);
         }
 
         table {
@@ -243,43 +330,50 @@
             gap: 15px;
         }
 
+        .actions a {
+            color: inherit;
+            text-decoration: none;
+        }
+
         .actions span {
             cursor: pointer;
-            padding: 5px;
-            border-radius: 5px;
+            padding: 8px;
+            border-radius: 8px;
             transition: all 0.3s ease;
+            color: #667eea;
         }
 
         .actions span:hover {
             background: var(--primary-color);
             color: white;
+            transform: scale(1.1);
         }
 
         /* Profile Section */
         .profile-section {
-            margin-top: 50px;
+            margin-top: 20px;
             padding-top: 20px;
-            border-top: 1px solid var(--border-color);
+            border-top: 2px solid var(--border-color);
         }
 
         .logout {
             margin-top: 15px;
             color: #e74c3c;
             cursor: pointer;
-            transition: color 0.3s ease;
+            transition: all 0.3s ease;
             padding: 15px 20px;
             display: flex;
             align-items: center;
             gap: 12px;
-        }
-
-        .logout:hover {
-            color: #c0392b;
-            background: #ffeaea;
             border-radius: 10px;
         }
 
-        /* Responsive Design */
+        .logout:hover {
+            color: white;
+            background: var(--danger-color);
+        }
+
+        /* Responsive */
         @media (max-width: 1024px) {
             .main-content {
                 flex-direction: column;
@@ -303,6 +397,11 @@
                 flex-direction: column;
                 gap: 15px;
             }
+
+            .logo-section {
+                flex-direction: column;
+                gap: 15px;
+            }
         }
     </style>
 </head>
@@ -311,53 +410,78 @@
         <div class="dashboard">
             <header class="header">
                 <div class="logo-section">
-                    <div>LOGO + Nom-Site</div>
-                    <div class="solde">Solde de demande restant: 05</div>
+                    <div class="logo-container">
+                        <div class="logo-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="logo-text">
+                            <div class="brand-name">AbsenceFlow</div>
+                            <div class="tagline">Gestion intelligente des absences</div>
+                        </div>
+                    </div>
+                    <div class="solde">
+                        <i class="fas fa-clock"></i> Solde: 25 jours restants
+                    </div>
                 </div>
                 <div class="user-section">
                     <span><i class="fas fa-bell"></i></span>
-                    <span><i class="fas fa-user"></i></span>
-                    <span>Employé</span>
+                    <div class="user-info">
+                        <div class="user-avatar">{{ substr(Auth::user()->name, 0, 1) }}</div>
+                        <span>{{ Auth::user()->name }}</span>
+                    </div>
                 </div>
             </header>
-
-            <div class="relative">
-                <button id="notificationsButton" class="relative">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 00-9.33-5M9 21h6m-6 0a3 3 0 006 0"></path>
-                    </svg>
-                </button>
-            </div>
 
             <div class="main-content">
                 <aside class="sidebar">
                     <div class="sidebar-title">
-                        <i class="fas fa-chart-line"></i> Tableau de bord
+                        <i class="fas fa-bars"></i> Navigation
                     </div>
                     <div class="sidebar-menu">
                         <div class="menu-item">
-                           <a href="/store">
-                           <i class="fas fa-calendar-check"></i> 
-                           Demande Congé 
-                           <i class="fa-thin fa-greater-than"></i>
+                           <a href="{{ route('dashboard') }}">
+                           <i class="fas fa-home"></i> 
+                           Tableau de Bord
                            </a> 
                         </div>
                         <div class="menu-item">
-                        <a href="/absence">
-                           <i class="fas fa-calendar"> </i>
-                           Demande absence 
-                           <i class="fa-thin fa-greater-than"></i>
+                        <a href="{{ route('requests.create') }}">
+                           <i class="fas fa-plus-circle"></i>
+                           Nouvelle Demande
+                           </a> 
+                        </div>
+                        <div class="menu-item">
+                        <a href="{{ route('requests.index') }}">
+                           <i class="fas fa-list-alt"></i>
+                           Mes Demandes
+                           </a> 
+                        </div>
+                        <div class="menu-item">
+                        <a href="{{ route('requests.index', ['type' => 'conge']) }}">
+                           <i class="fas fa-umbrella-beach"></i>
+                           Congés
+                           </a> 
+                        </div>
+                        <div class="menu-item">
+                        <a href="{{ route('requests.index', ['type' => 'absence']) }}">
+                           <i class="fas fa-user-clock"></i>
+                           Absences
                            </a> 
                         </div>
                         <div class="profile-section">
                             <div class="menu-item">
-                                <i class="fas fa-user"></i>
-                                Profil
+                                <a href="#">
+                                <i class="fas fa-user-circle"></i>
+                                Mon Profil
+                                </a>
                             </div>
-                            <div class="logout">
-                                <i class="fas fa-sign-out-alt"></i>
-                                Déconnexion
-                            </div>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="logout" style="border: none; background: none; width: 100%; text-align: left;">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    Déconnexion
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </aside>
@@ -365,26 +489,26 @@
                 <main class="content">
                     <div class="stats-cards">
                         <div class="card">
-                            <div>Nombre de demande de congé Encours</div>
-                            <div>01</div>
+                            <div>Congés en cours</div>
+                            <div>{{ $stats['conges_pending'] ?? 0 }}</div>
                         </div>
                         <div class="card">
-                            <div>Nombre de demandes d'absence en cours</div>
-                            <div>00</div>
+                            <div>Absences en cours</div>
+                            <div>{{ $stats['absences_pending'] ?? 0 }}</div>
                         </div>
                         <div class="card">
                             <div>Total demandes</div>
-                            <div>01</div>
+                            <div>{{ $stats['total_requests'] ?? 0 }}</div>
                         </div>
                     </div>
 
                     <div class="table-container">
                         <div class="table-header">
-                            <div>Liste de mes récentes demandes</div>
-                            <select class="filter-select">
-                                <option>Filtrer par type</option>
-                                <option>Congé</option>
-                                <option>Absence</option>
+                            <div><i class="fas fa-history"></i> Dernières Demandes</div>
+                            <select class="filter-select" onchange="window.location.href='{{ route('requests.index') }}?type=' + this.value">
+                                <option value="">Tous les types</option>
+                                <option value="conge">Congés</option>
+                                <option value="absence">Absences</option>
                             </select>
                         </div>
                         
@@ -398,18 +522,34 @@
                                 </tr>
                             </thead>
                             <tbody>
+                                @forelse($recentRequests ?? [] as $request)
                                 <tr>
-                                    <td>Congé</td>
-                                    <td>01/02/2024</td>
-                                    <td>En cours</td>
+                                    <td>{{ ucfirst($request->type) }} - {{ $request->category }}</td>
+                                    <td>{{ $request->created_at->format('d/m/Y') }}</td>
+                                    <td>
+                                        @if($request->status == 'pending') En cours
+                                        @elseif($request->status == 'approved') Approuvée
+                                        @else Rejetée
+                                        @endif
+                                    </td>
                                     <td>
                                         <div class="actions">
-                                            <span><i class="fas fa-eye"></i></span>
-                                            <span><i class="fas fa-edit"></i></span>
-                                            <span><i class="fas fa-trash"></i></span>
+                                            <a href="{{ route('requests.show', $request->id) }}">
+                                                <span><i class="fas fa-eye"></i></span>
+                                            </a>
+                                            @if($request->status == 'pending')
+                                            <a href="{{ route('requests.edit', $request->id) }}">
+                                                <span><i class="fas fa-edit"></i></span>
+                                            </a>
+                                            @endif
                                         </div>
                                     </td>
                                 </tr>
+                                @empty
+                                <tr>
+                                    <td colspan="4" style="text-align:center;">Aucune demande récente</td>
+                                </tr>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>

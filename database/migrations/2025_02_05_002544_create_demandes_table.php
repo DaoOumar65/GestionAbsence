@@ -10,17 +10,14 @@ class CreateDemandesTable extends Migration
     {
         Schema::create('demandes', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->unsignedBigInteger('user_id'); // Clé étrangère vers la table users
-            $table->string('type'); // Type de demande (congé, absence, etc.)
-            $table->text('motif')->nullable(); // Motif de la demande
-            $table->date('date_debut'); // Date de début
-            $table->date('date_fin'); // Date de fin
-            $table->enum('etat', ['en attente', 'acceptée', 'refusée'])->default('en attente'); // Statut
-            $table->string('justificatif')->nullable(); // Fichier justificatif
+            $table->unsignedBigInteger('user_id');
+            $table->string('type');
+            $table->text('motif')->nullable();
+            $table->date('date_debut');
+            $table->date('date_fin');
+            $table->enum('etat', ['en attente', 'acceptée', 'refusée'])->default('en attente');
+            $table->string('justificatif')->nullable();
             $table->timestamps();
-
-            // Relation avec la table users
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 

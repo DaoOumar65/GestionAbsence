@@ -19,6 +19,11 @@ class Demandes extends Model
         'justificatif',
     ];
 
+    protected $casts = [
+        'date_debut' => 'date',
+        'date_fin' => 'date',
+    ];
+
     public function user()
     {
         return $this->belongsTo(User::class);
